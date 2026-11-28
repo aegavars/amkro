@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T14:48:03.835224+00:00",
+  "updated": "2026-11-28T23:10:18.261496+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -72,7 +72,7 @@
       "name": "WEC EXPERIENCE 1H MULTICLASS",
       "series": "WEC EXPERIENCE 1H MULTICLASS",
       "status": "ongoing",
-      "progress": "In progress (5/8)",
+      "progress": "In progress (6/8)",
       "date": "19th Dec 20:33",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202610151807146ad116523441c.jpeg",
       "url": "https://paddock.worldsimseries.com/events/303339#/",
@@ -764,27 +764,27 @@
       "top3": [
         {
           "position": 1,
-          "name": "M. Ruginis",
-          "fullName": "M. Ruginis",
-          "countryCode": "LT",
-          "flag": "🇱🇹",
-          "points": "14"
+          "name": "Z. Fuzvolgyi",
+          "fullName": "Z. Fuzvolgyi",
+          "countryCode": "HU",
+          "flag": "🇭🇺",
+          "points": "56"
         },
         {
           "position": 2,
-          "name": "D. Ivannikov",
-          "fullName": "D. Ivannikov",
-          "countryCode": "UA",
-          "flag": "🇺🇦",
-          "points": "12"
+          "name": "M. Janak",
+          "fullName": "M. Janak",
+          "countryCode": "CZ",
+          "flag": "🇨🇿",
+          "points": "44"
         },
         {
           "position": 3,
-          "name": "M. Mativeri",
-          "fullName": "M. Mativeri",
-          "countryCode": "GB",
-          "flag": "🇬🇧",
-          "points": "10"
+          "name": "M. Ruzzante",
+          "fullName": "M. Ruzzante",
+          "countryCode": "AR",
+          "flag": "🇦🇷",
+          "points": "30"
         }
       ]
     },
