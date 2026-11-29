@@ -1,22 +1,6 @@
 {
   "events": [
     {
-      "name": "IN PROGRESS - DRIVE NOW!",
-      "start": "2026-11-23T18:01:00+01:00",
-      "durationHours": 2,
-      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611231658326b0470b8b9629.jpeg",
-      "url": "https://paddock.worldsimseries.com/events/306841",
-      "description": ""
-    },
-    {
-      "name": "FORMULA PRELUDE - QATAR (7/8)",
-      "start": "2026-11-29T16:00:00+01:00",
-      "durationHours": 2,
-      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202609270429316ab89bab2cf60.jpeg",
-      "url": "https://paddock.worldsimseries.com/events/301589",
-      "description": ""
-    },
-    {
       "name": "2002 DTM - PRE SEASON TEST",
       "start": "2026-11-29T20:00:00+01:00",
       "durationHours": 2,
@@ -46,6 +30,14 @@
       "durationHours": 2,
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202610151807146ad116523441c.jpeg",
       "url": "https://paddock.worldsimseries.com/events/303337",
+      "description": ""
+    },
+    {
+      "name": "FORMULA PRELUDE - ABU DHABI (8/8)",
+      "start": "2026-12-06T13:00:00+01:00",
+      "durationHours": 2,
+      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202609270429316ab89bab2cf60.jpeg",
+      "url": "https://paddock.worldsimseries.com/events/301590",
       "description": ""
     },
     {
