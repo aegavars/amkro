@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T14:48:36.549033+00:00",
+  "updated": "2026-11-29T23:33:46.641818+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -110,7 +110,7 @@
       "name": "FORMULA PRELUDE",
       "series": "FORMULA PRELUDE",
       "status": "ongoing",
-      "progress": "In progress (7/8)",
+      "progress": "In progress (8/8)",
       "date": "6th Dec 12:57",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202609270429316ab89bab2cf60.jpeg",
       "url": "https://paddock.worldsimseries.com/events/301590#/",
@@ -122,7 +122,7 @@
           "fullName": "M. Antu",
           "countryCode": "DE",
           "flag": "🇩🇪",
-          "points": "65"
+          "points": "73"
         },
         {
           "position": 2,
@@ -130,7 +130,7 @@
           "fullName": "M. A. Mayor",
           "countryCode": "ES",
           "flag": "🇪🇸",
-          "points": "30"
+          "points": "36"
         },
         {
           "position": 3,
