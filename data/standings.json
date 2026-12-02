@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-01T08:07:38.595972+00:00",
+  "updated": "2026-12-02T09:46:48.836250+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
+    {
+      "id": "307352",
+      "seriesId": "2771",
+      "name": "AMKRO FORMULA 3",
+      "series": "AMKRO FORMULA 3",
+      "status": "ongoing",
+      "progress": "In progress (1/15)",
+      "date": "21st Mar 18:53",
+      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611280014156b0a1cd7afd96.jpeg",
+      "url": "https://paddock.worldsimseries.com/events/307352#/",
+      "standingsUrl": "https://paddock.worldsimseries.com/events/307352/standings#/",
+      "top3": []
+    },
     {
       "id": "306850",
       "seriesId": "2764",
