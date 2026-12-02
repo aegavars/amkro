@@ -39,6 +39,14 @@
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611111401556af475537dab5.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305745",
       "description": ""
+    },
+    {
+      "name": "AMKRO FORMULA 3 - RED BULL RING (1/15)",
+      "start": "2026-12-13T19:00:00+01:00",
+      "durationHours": 2,
+      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611280014156b0a1cd7afd96.jpeg",
+      "url": "https://paddock.worldsimseries.com/events/307217",
+      "description": ""
     }
   ]
 }
