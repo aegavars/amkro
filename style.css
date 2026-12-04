@@ -1239,3 +1239,45 @@ input[type="search"]::placeholder {
     padding: 20px;
   }
 }
+
+.standings-intro {
+  color: var(--text-main);
+  margin: 0.75rem 0 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.last-updated {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0 0 1.5rem 0;
+  font-style: italic;
+}
+
+.multi-class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+}
+
+.class-block {
+  background: rgba(13, 6, 8, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.class-title {
+  margin-top: 0;
+  color: var(--maroon-light);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .multi-class-grid {
+    grid-template-columns: 1fr;
+  }
+}
