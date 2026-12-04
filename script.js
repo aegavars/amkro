@@ -332,7 +332,7 @@ async function loadEvents() {
   }
 }
 
-/* ====== Series Standings (Ongoing & Finished, 3-Card Limit + Dropdown) ====== */
+/* ====== Series Standings (Ongoing & Finished, Multi-Class Support + Dropdown) ====== */
 let ALL_STANDINGS = [];
 let stQuery = '';
 let stFilter = 'ALL';
@@ -344,8 +344,73 @@ function isOngoingSeries(item) {
   return status !== 'finished' && !status.startsWith('finished');
 }
 
+function getSeriesClasses(s) {
+  // 1. Explicit classes / divisions array in standings.json
+  const rawClasses = Array.isArray(s.classes)
+    ? s.classes
+    : (Array.isArray(s.divisions) ? s.divisions : null);
+
+  if (rawClasses && rawClasses.length) {
+    return rawClasses.map((c, idx) => ({
+      name: c.name || c.class || c.className || `Class ${idx + 1}`,
+      rows: Array.isArray(c.top3)
+        ? c.top3
+        : (Array.isArray(c.podium) ? c.podium : (Array.isArray(c.standings) ? c.standings : []))
+    }));
+  }
+
+  // 2. Flat podium/standings array where rows carry a class / category property
+  const flatList = Array.isArray(s.top3)
+    ? s.top3
+    : (Array.isArray(s.podium) ? s.podium : (Array.isArray(s.standings) ? s.standings : []));
+
+  const distinctClasses = [];
+  flatList.forEach(row => {
+    const cName = String(row.class || row.className || row.category || '').trim();
+    if (cName && !distinctClasses.includes(cName)) {
+      distinctClasses.push(cName);
+    }
+  });
+
+  if (distinctClasses.length > 1) {
+    return distinctClasses.map(cName => ({
+      name: cName,
+      rows: flatList.filter(r => String(r.class || r.className || r.category || '').trim() === cName)
+    }));
+  }
+
+  // 3. Single-class series fallback
+  return [{ name: '', rows: flatList }];
+}
+
+function renderPodiumRows(rows) {
+  const ul = el('ul', 'st-podium');
+  rows.slice(0, 3).forEach((row, idx) => {
+    const li = el('li');
+    const posLabel = row.position ? `P${row.position}` : (row.pos || `P${idx + 1}`);
+    li.append(el('span', 'st-pos', posLabel));
+
+    const driverWrap = el('span', 'st-driver');
+    const flagNode = createRectFlag(row.countryCode, row.flag);
+    if (flagNode) driverWrap.append(flagNode);
+    driverWrap.append(el('span', null, row.name || row.fullName || row.driver || 'TBD'));
+    li.append(driverWrap);
+
+    const rawPts = row.points !== undefined ? row.points : row.pts;
+    const ptsVal = rawPts !== undefined && rawPts !== ''
+      ? (String(rawPts).includes('pt') ? String(rawPts) : `${rawPts} pts`)
+      : '';
+    li.append(el('span', 'st-pts', ptsVal));
+    ul.append(li);
+  });
+  return ul;
+}
+
 function buildStandingCard(s) {
-  const card = el('article', 'st-card');
+  const classGroups = getSeriesClasses(s);
+  const isMultiClass = classGroups.length > 1;
+
+  const card = el('article', `st-card${isMultiClass ? ' st-card-multiclass' : ''}`);
 
   const banner = el('div', 'st-banner');
   const imgUrl = s.thumbnail || s.banner || s.image;
@@ -363,28 +428,19 @@ function buildStandingCard(s) {
     body.append(el('div', 'st-meta', s.date));
   }
 
-  const podium = Array.isArray(s.top3) ? s.top3 : (Array.isArray(s.podium) ? s.podium : []);
-  if (podium.length) {
-    const ul = el('ul', 'st-podium');
-    podium.slice(0, 3).forEach((row, idx) => {
-      const li = el('li');
-      const posLabel = row.position ? `P${row.position}` : (row.pos || `P${idx + 1}`);
-      li.append(el('span', 'st-pos', posLabel));
-
-      const driverWrap = el('span', 'st-driver');
-      const flagNode = createRectFlag(row.countryCode, row.flag);
-      if (flagNode) driverWrap.append(flagNode);
-      driverWrap.append(el('span', null, row.name || row.fullName || row.driver || 'TBD'));
-      li.append(driverWrap);
-
-      const rawPts = row.points !== undefined ? row.points : row.pts;
-      const ptsVal = rawPts !== undefined && rawPts !== ''
-        ? (String(rawPts).includes('pt') ? String(rawPts) : `${rawPts} pts`)
-        : '';
-      li.append(el('span', 'st-pts', ptsVal));
-      ul.append(li);
+  const hasAnyRows = classGroups.some(cg => cg.rows && cg.rows.length > 0);
+  if (hasAnyRows) {
+    const classesWrap = el('div', isMultiClass ? 'st-classes-grid' : 'st-single-class');
+    classGroups.forEach(cg => {
+      if (!cg.rows || !cg.rows.length) return;
+      const col = el('div', 'st-class-col');
+      if (cg.name) {
+        col.append(el('div', 'st-class-label', cg.name.toUpperCase()));
+      }
+      col.append(renderPodiumRows(cg.rows));
+      classesWrap.append(col);
     });
-    body.append(ul);
+    body.append(classesWrap);
   } else {
     body.append(el('p', 'muted', 'Standings update after Round 1.'));
   }
@@ -411,9 +467,9 @@ function renderStandings() {
     if (stFilter === 'FINISHED' && isOngoingSeries(item)) return false;
     if (!stQuery) return true;
 
-    const podiumList = item.top3 || item.podium || [];
-    const podiumText = podiumList
-      .map(p => `${p.name || ''} ${p.fullName || ''} ${p.driver || ''}`)
+    const classGroups = getSeriesClasses(item);
+    const podiumText = classGroups
+      .map(cg => `${cg.name} ` + cg.rows.map(p => `${p.name || ''} ${p.fullName || ''} ${p.driver || ''}`).join(' '))
       .join(' ');
     const hay = `${item.series || ''} ${item.name || ''} ${item.progress || ''} ${podiumText}`.toLowerCase();
     return hay.includes(stQuery);
