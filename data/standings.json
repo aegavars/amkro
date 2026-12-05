@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T20:07:01.611234+00:00",
+  "updated": "2026-12-05T05:05:25.063281+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -47,7 +47,7 @@
       "name": "ALFA ROMEO CUP",
       "series": "ALFA ROMEO CUP",
       "status": "ongoing",
-      "progress": "In progress (4/8)",
+      "progress": "In progress (5/8)",
       "date": "1st Jan 21:39",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611032024336aea43018815e.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305054#/",
@@ -63,19 +63,19 @@
         },
         {
           "position": 2,
-          "name": "A. E. Gavars",
-          "fullName": "A. E. Gavars",
-          "countryCode": "LV",
-          "flag": "🇱🇻",
-          "points": "38"
+          "name": "M. Venuti",
+          "fullName": "M. Venuti",
+          "countryCode": "IT",
+          "flag": "🇮🇹",
+          "points": "44"
         },
         {
           "position": 3,
-          "name": "C. Charpentier",
-          "fullName": "C. Charpentier",
-          "countryCode": "FR",
-          "flag": "🇫🇷",
-          "points": "30"
+          "name": "J. Costa",
+          "fullName": "J. Costa",
+          "countryCode": "ES",
+          "flag": "🇪🇸",
+          "points": "43"
         }
       ]
     },
@@ -1157,27 +1157,27 @@
       "top3": [
         {
           "position": 1,
-          "name": "S. Iordache",
-          "fullName": "S. Iordache",
-          "countryCode": "RO",
-          "flag": "🇷🇴",
-          "points": "53"
+          "name": "M. Contreras",
+          "fullName": "M. Contreras",
+          "countryCode": "CL",
+          "flag": "🇨🇱",
+          "points": "108"
         },
         {
           "position": 2,
-          "name": "M. Nykänen",
-          "fullName": "M. Nykänen",
-          "countryCode": "FI",
-          "flag": "🇫🇮",
-          "points": "47"
+          "name": "T. Olyva",
+          "fullName": "T. Olyva",
+          "countryCode": "UA",
+          "flag": "🇺🇦",
+          "points": "99"
         },
         {
           "position": 3,
-          "name": "A. Kolupaiev",
-          "fullName": "A. Kolupaiev",
-          "countryCode": "UA",
-          "flag": "🇺🇦",
-          "points": "47"
+          "name": "J. Sobek",
+          "fullName": "J. Sobek",
+          "countryCode": "PL",
+          "flag": "🇵🇱",
+          "points": "77"
         }
       ]
     },
