@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T05:05:25.063281+00:00",
+  "updated": "2026-12-05T14:56:56.433221+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -1157,27 +1157,27 @@
       "top3": [
         {
           "position": 1,
-          "name": "M. Contreras",
-          "fullName": "M. Contreras",
-          "countryCode": "CL",
-          "flag": "🇨🇱",
-          "points": "108"
+          "name": "S. Iordache",
+          "fullName": "S. Iordache",
+          "countryCode": "RO",
+          "flag": "🇷🇴",
+          "points": "53"
         },
         {
           "position": 2,
-          "name": "T. Olyva",
-          "fullName": "T. Olyva",
-          "countryCode": "UA",
-          "flag": "🇺🇦",
-          "points": "99"
+          "name": "M. Nykänen",
+          "fullName": "M. Nykänen",
+          "countryCode": "FI",
+          "flag": "🇫🇮",
+          "points": "47"
         },
         {
           "position": 3,
-          "name": "J. Sobek",
-          "fullName": "J. Sobek",
-          "countryCode": "PL",
-          "flag": "🇵🇱",
-          "points": "77"
+          "name": "A. Kolupaiev",
+          "fullName": "A. Kolupaiev",
+          "countryCode": "UA",
+          "flag": "🇺🇦",
+          "points": "47"
         }
       ]
     },
