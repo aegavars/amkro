@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T14:56:56.433221+00:00",
+  "updated": "2026-12-05T23:42:11.024230+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -21,12 +21,29 @@
       "name": "MINI CUP UK",
       "series": "MINI CUP UK",
       "status": "ongoing",
-      "progress": "In progress (1/8)",
+      "progress": "In progress (3/8)",
       "date": "23rd Jan 18:46",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611201441296b005c19d46f4.jpeg",
       "url": "https://paddock.worldsimseries.com/events/306850#/",
       "standingsUrl": "https://paddock.worldsimseries.com/events/306850/standings#/",
-      "top3": []
+      "top3": [
+        {
+          "position": 1,
+          "name": "S. Berua",
+          "fullName": "S. Berua",
+          "countryCode": "GE",
+          "flag": "🇬🇪",
+          "points": "0"
+        },
+        {
+          "position": 2,
+          "name": "J. A. Sanchez",
+          "fullName": "J. A. Sanchez",
+          "countryCode": "ES",
+          "flag": "🇪🇸",
+          "points": "0"
+        }
+      ]
     },
     {
       "id": "305753",
@@ -85,7 +102,7 @@
       "name": "WEC EXPERIENCE 1H MULTICLASS",
       "series": "WEC EXPERIENCE 1H MULTICLASS",
       "status": "ongoing",
-      "progress": "In progress (6/8)",
+      "progress": "In progress (7/8)",
       "date": "19th Dec 20:33",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202610151807146ad116523441c.jpeg",
       "url": "https://paddock.worldsimseries.com/events/303339#/",
