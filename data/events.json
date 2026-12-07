@@ -1,14 +1,6 @@
 {
   "events": [
     {
-      "name": "IN PROGRESS - CONNECT NOW!",
-      "start": "2026-12-06T20:00:00+01:00",
-      "durationHours": 2,
-      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611111401556af475537dab5.jpeg",
-      "url": "https://paddock.worldsimseries.com/events/305745",
-      "description": ""
-    },
-    {
       "name": "ALFA ROMEO CUP (5/8)",
       "start": "2026-12-11T22:00:00+01:00",
       "durationHours": 2,
