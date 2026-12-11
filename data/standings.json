@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T05:04:05.670221+00:00",
+  "updated": "2026-12-11T22:42:19.093833+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -89,7 +89,7 @@
       "name": "ALFA ROMEO CUP",
       "series": "ALFA ROMEO CUP",
       "status": "ongoing",
-      "progress": "In progress (5/8)",
+      "progress": "In progress (6/8)",
       "date": "1st Jan 21:39",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611032024336aea43018815e.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305054#/",
@@ -101,7 +101,7 @@
           "fullName": "S. D. Amaro",
           "countryCode": "FR",
           "flag": "🇫🇷",
-          "points": "62"
+          "points": "66"
         },
         {
           "position": 2,
