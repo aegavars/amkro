@@ -1,14 +1,6 @@
 {
   "events": [
     {
-      "name": "ALFA ROMEO CUP (5/8)",
-      "start": "2026-12-11T22:00:00+01:00",
-      "durationHours": 2,
-      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611032024336aea43018815e.jpeg",
-      "url": "https://paddock.worldsimseries.com/events/305051",
-      "description": ""
-    },
-    {
       "name": "WEC EXPERIENCE 1H MULTICLASS - NURBURGRING (7/8)",
       "start": "2026-12-12T20:00:00+01:00",
       "durationHours": 2,
@@ -30,6 +22,14 @@
       "durationHours": 2,
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611111401556af475537dab5.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305746",
+      "description": ""
+    },
+    {
+      "name": "ALFA ROMEO CUP (6/8)",
+      "start": "2026-12-18T22:00:00+01:00",
+      "durationHours": 2,
+      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611032024336aea43018815e.jpeg",
+      "url": "https://paddock.worldsimseries.com/events/305052",
       "description": ""
     }
   ]
