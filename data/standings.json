@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T02:56:28.819243+00:00",
+  "updated": "2026-12-14T23:52:36.003878+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -143,6 +143,14 @@
       "top3": [
         {
           "position": 1,
+          "name": "M. Antu",
+          "fullName": "M. Antu",
+          "countryCode": "DE",
+          "flag": "🇩🇪",
+          "points": "148"
+        },
+        {
+          "position": 2,
           "name": "I. Budzowski",
           "fullName": "I. Budzowski",
           "countryCode": "PL",
@@ -150,20 +158,12 @@
           "points": "133"
         },
         {
-          "position": 2,
+          "position": 3,
           "name": "A. E. Gavars",
           "fullName": "A. E. Gavars",
           "countryCode": "LV",
           "flag": "🇱🇻",
           "points": "109"
-        },
-        {
-          "position": 3,
-          "name": "L. O'brien",
-          "fullName": "L. O'brien",
-          "countryCode": "GB",
-          "flag": "🇬🇧",
-          "points": "68"
         }
       ]
     },
