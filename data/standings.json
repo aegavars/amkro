@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T07:18:02.953211+00:00",
+  "updated": "2026-12-14T02:56:28.819243+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -21,12 +21,37 @@
       "name": "AMKRO FORMULA 3",
       "series": "AMKRO FORMULA 3",
       "status": "ongoing",
-      "progress": "In progress (1/15)",
+      "progress": "In progress (2/15)",
       "date": "21st Mar 18:53",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611280014156b0a1cd7afd96.jpeg",
       "url": "https://paddock.worldsimseries.com/events/307352#/",
       "standingsUrl": "https://paddock.worldsimseries.com/events/307352/standings#/",
-      "top3": []
+      "top3": [
+        {
+          "position": 1,
+          "name": "T. Rosery",
+          "fullName": "T. Rosery",
+          "countryCode": "GB",
+          "flag": "🇬🇧",
+          "points": "25"
+        },
+        {
+          "position": 2,
+          "name": "P. Krémer",
+          "fullName": "P. Krémer",
+          "countryCode": "HU",
+          "flag": "🇭🇺",
+          "points": "20"
+        },
+        {
+          "position": 3,
+          "name": "M. Winter",
+          "fullName": "M. Winter",
+          "countryCode": "GB",
+          "flag": "🇬🇧",
+          "points": "18"
+        }
+      ]
     },
     {
       "id": "305753",
@@ -34,7 +59,7 @@
       "name": "AMKRO 2002 DTM",
       "series": "AMKRO 2002 DTM",
       "status": "ongoing",
-      "progress": "In progress (2/9)",
+      "progress": "In progress (3/9)",
       "date": "14th Feb 20:13",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611111401556af475537dab5.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305753#/",
@@ -42,26 +67,26 @@
       "top3": [
         {
           "position": 1,
-          "name": "A. E. Gavars",
-          "fullName": "A. E. Gavars",
-          "countryCode": "LV",
-          "flag": "🇱🇻",
+          "name": "F. Rodriguez",
+          "fullName": "F. Rodriguez",
+          "countryCode": "CL",
+          "flag": "🇨🇱",
           "points": "0"
         },
         {
           "position": 2,
-          "name": "J. Speelman",
-          "fullName": "J. Speelman",
-          "countryCode": "NL",
-          "flag": "🇳🇱",
+          "name": "T. Monjur",
+          "fullName": "T. Monjur",
+          "countryCode": "BD",
+          "flag": "🇧🇩",
           "points": "0"
         },
         {
           "position": 3,
-          "name": "M. Sabeckis",
-          "fullName": "M. Sabeckis",
-          "countryCode": "LT",
-          "flag": "🇱🇹",
+          "name": "J. Knoetze",
+          "fullName": "J. Knoetze",
+          "countryCode": "ZA",
+          "flag": "🇿🇦",
           "points": "0"
         }
       ]
@@ -118,19 +143,19 @@
       "top3": [
         {
           "position": 1,
+          "name": "I. Budzowski",
+          "fullName": "I. Budzowski",
+          "countryCode": "PL",
+          "flag": "🇵🇱",
+          "points": "133"
+        },
+        {
+          "position": 2,
           "name": "A. E. Gavars",
           "fullName": "A. E. Gavars",
           "countryCode": "LV",
           "flag": "🇱🇻",
           "points": "109"
-        },
-        {
-          "position": 2,
-          "name": "I. Budzowski",
-          "fullName": "I. Budzowski",
-          "countryCode": "PL",
-          "flag": "🇵🇱",
-          "points": "108"
         },
         {
           "position": 3,
