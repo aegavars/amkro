@@ -345,7 +345,6 @@ function isOngoingSeries(item) {
 }
 
 function getSeriesClasses(s) {
-  // 1. Explicit classes / divisions array in standings.json
   const rawClasses = Array.isArray(s.classes)
     ? s.classes
     : (Array.isArray(s.divisions) ? s.divisions : null);
@@ -359,7 +358,6 @@ function getSeriesClasses(s) {
     }));
   }
 
-  // 2. Flat podium/standings array where rows carry a class / category property
   const flatList = Array.isArray(s.top3)
     ? s.top3
     : (Array.isArray(s.podium) ? s.podium : (Array.isArray(s.standings) ? s.standings : []));
@@ -379,7 +377,6 @@ function getSeriesClasses(s) {
     }));
   }
 
-  // 3. Single-class series fallback
   return [{ name: '', rows: flatList }];
 }
 
@@ -585,13 +582,11 @@ let BLOG_POSTS = [];
 let blogQuery = '';
 let blogExpanded = false;
 
-/* Converts Markdown (tables, blockquotes, inline images, headings, lists) or HTML safely */
 function renderRichArticleContent(rawText, targetEl) {
   const raw = String(rawText || '').trim();
   targetEl.textContent = '';
   if (!raw) return;
 
-  // If Pages CMS saved HTML directly, inject and wrap tables for responsive scrolling
   if (/<(p|h[1-6]|table|blockquote|ul|ol|img|div|figure|hr)\b/i.test(raw)) {
     targetEl.innerHTML = raw;
     $$('table', targetEl).forEach(tbl => {
@@ -613,14 +608,11 @@ function renderRichArticleContent(rawText, targetEl) {
 
   const formatInline = str => {
     let s = escapeHtml(str);
-    // Inline images: ![alt](url)
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, src, title) => {
       const tAttr = title ? ` title="${title}"` : '';
       return `<img src="${src}" alt="${alt}"${tAttr} loading="lazy">`;
     });
-    // Links: [text](url)
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    // Bold, Italic, Strikethrough, Inline Code
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
     s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
@@ -639,14 +631,12 @@ function renderRichArticleContent(rawText, targetEl) {
       continue;
     }
 
-    // Horizontal rule
     if (/^([-*_]){3,}\s*$/.test(line.trim())) {
       targetEl.append(document.createElement('hr'));
       i++;
       continue;
     }
 
-    // Headings (#, ##, ###)
     const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
     if (hMatch) {
       const level = Math.min(hMatch[1].length + 1, 5);
@@ -657,7 +647,6 @@ function renderRichArticleContent(rawText, targetEl) {
       continue;
     }
 
-    // Blockquote (> ...)
     if (/^>\s?/.test(line)) {
       const quoteLines = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) {
@@ -670,7 +659,6 @@ function renderRichArticleContent(rawText, targetEl) {
       continue;
     }
 
-    // Markdown Table (| col | col |)
     if (
       line.includes('|') &&
       i + 1 < lines.length &&
@@ -685,7 +673,7 @@ function renderRichArticleContent(rawText, targetEl) {
           .map(c => c.trim());
 
       const headers = parseCells(lines[i]);
-      i += 2; // skip header & separator
+      i += 2;
 
       const wrap = el('div', 'blog-table-wrap');
       const table = document.createElement('table');
@@ -717,7 +705,6 @@ function renderRichArticleContent(rawText, targetEl) {
       continue;
     }
 
-    // Bulleted List (- or *)
     if (/^\s*[-*+]\s+/.test(line)) {
       const ul = document.createElement('ul');
       while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
@@ -730,7 +717,6 @@ function renderRichArticleContent(rawText, targetEl) {
       continue;
     }
 
-    // Numbered List (1. ...)
     if (/^\s*\d+\.\s+/.test(line)) {
       const ol = document.createElement('ol');
       while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
@@ -743,7 +729,6 @@ function renderRichArticleContent(rawText, targetEl) {
       continue;
     }
 
-    // Standalone image block
     const imgOnly = line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
     if (imgOnly) {
       const figure = el('figure', 'blog-figure');
@@ -760,7 +745,6 @@ function renderRichArticleContent(rawText, targetEl) {
       continue;
     }
 
-    // Standard Paragraph
     const pLines = [];
     while (
       i < lines.length &&
@@ -1167,3 +1151,26 @@ loadStandings();
 loadBlog();
 loadSocials();
 loadAbout();
+
+/* ====== Fluid Scroll Parallax & Interactive Lighting ====== */
+const siteHeader = $('.site-header');
+let ticking = false;
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      const y = window.scrollY;
+      if (siteHeader) siteHeader.classList.toggle('scrolled', y > 24);
+      document.documentElement.style.setProperty('--scroll-y', `${Math.max(-40, y * -0.06)}px`);
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+window.addEventListener('pointermove', e => {
+  const x = (e.clientX / window.innerWidth) * 100;
+  const y = (e.clientY / window.innerHeight) * 100;
+  document.documentElement.style.setProperty('--mouse-x', `${x}%`);
+  document.documentElement.style.setProperty('--mouse-y', `${y}%`);
+}, { passive: true });
