@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T12:07:17.953903+00:00",
+  "updated": "2026-12-17T12:47:06.762558+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -67,27 +67,27 @@
       "top3": [
         {
           "position": 1,
-          "name": "F. Rodriguez",
-          "fullName": "F. Rodriguez",
-          "countryCode": "CL",
-          "flag": "🇨🇱",
-          "points": 0
+          "name": "J. Cross",
+          "fullName": "J. Cross",
+          "countryCode": "CY",
+          "flag": "🇨🇾",
+          "points": "50"
         },
         {
           "position": 2,
-          "name": "T. Monjur",
-          "fullName": "T. Monjur",
-          "countryCode": "BD",
-          "flag": "🇧🇩",
-          "points": 0
+          "name": "M. Antu",
+          "fullName": "M. Antu",
+          "countryCode": "DE",
+          "flag": "🇩🇪",
+          "points": "33"
         },
         {
           "position": 3,
-          "name": "J. Knoetze",
-          "fullName": "J. Knoetze",
-          "countryCode": "ZA",
-          "flag": "🇿🇦",
-          "points": 0
+          "name": "Z. A. Olaleke",
+          "fullName": "Z. A. Olaleke",
+          "countryCode": "GB",
+          "flag": "🇬🇧",
+          "points": "20"
         }
       ]
     },
