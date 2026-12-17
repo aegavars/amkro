@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T03:52:55.146404+00:00",
+  "updated": "2026-12-17T09:40:21.921962+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -71,7 +71,7 @@
           "fullName": "F. Rodriguez",
           "countryCode": "CL",
           "flag": "🇨🇱",
-          "points": "0"
+          "points": 0
         },
         {
           "position": 2,
@@ -79,7 +79,7 @@
           "fullName": "T. Monjur",
           "countryCode": "BD",
           "flag": "🇧🇩",
-          "points": "0"
+          "points": 0
         },
         {
           "position": 3,
@@ -87,7 +87,7 @@
           "fullName": "J. Knoetze",
           "countryCode": "ZA",
           "flag": "🇿🇦",
-          "points": "0"
+          "points": 0
         }
       ]
     },
