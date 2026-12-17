@@ -458,39 +458,47 @@ def extract_top3_from_event_standings(page, event_id: str) -> list[dict[str, Any
         )
 
         if first_pos and first_pos != "1":
-            print(f"Event {event_id}: landed on pos {first_pos}, switching to Page 1...")
+            print(f"Event {event_id}: landed on pos {first_pos}, clicking page 1...")
             captured_json.clear()
+            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            page.wait_for_timeout(400)
+
             clicked = page.evaluate(
                 """() => {
-                    const clickables = Array.from(document.querySelectorAll('a, button, li, span[role="button"]'));
-                    // 1. Exact "1" button near pagination or at the bottom/top of the table
-                    for (const el of clickables) {
-                        if (el.offsetParent === null) continue;
-                        const txt = (el.innerText || '').trim();
-                        if (txt === '1') {
-                            const parentCls = ((el.parentElement && el.parentElement.className) || '').toLowerCase();
-                            const elCls = (el.className || '').toLowerCase();
-                            if (el.closest('[class*="pag"], nav, ul, [class*="page"]') || parentCls.includes('pag') || elCls.includes('pag')) {
-                                el.scrollIntoView({ block: 'center' });
-                                el.click();
-                                return '1';
-                            }
-                        }
+                    // Find ANY visible element whose exact trimmed text is "1" that sits BELOW the standings table
+                    const table = document.querySelector('table, [class*="standing"]');
+                    const tableBottom = table ? (table.getBoundingClientRect().bottom + window.scrollY) : 0;
+
+                    const candidates = Array.from(document.querySelectorAll('a, button, li, span, div'))
+                        .filter(el => {
+                            if (el.offsetParent === null) return false;
+                            if (el.children.length > 0) return false;
+                            const txt = (el.innerText || '').trim();
+                            if (txt !== '1') return false;
+                            const top = el.getBoundingClientRect().top + window.scrollY;
+                            return top >= tableBottom - 10;
+                        });
+
+                    if (candidates.length > 0) {
+                        const target = candidates[candidates.length - 1];
+                        target.scrollIntoView({ block: 'center' });
+                        target.click();
+                        return 'bottom-1';
                     }
-                    // 2. Fallback: First / « / << / previous-arrow buttons
-                    for (const el of clickables) {
-                        if (el.offsetParent === null) continue;
-                        const txt = (el.innerText || '').trim().toLowerCase();
-                        const aria = (el.getAttribute('aria-label') || '').toLowerCase();
-                        if (txt === '«' || txt === '<<' || txt === 'first' || aria.includes('first') || txt === '‹' || txt === '<') {
-                            el.scrollIntoView({ block: 'center' });
-                            el.click();
-                            return txt || aria;
-                        }
+
+                    // Fallback: click exact text "1" inside any pagination-like area
+                    const allOnes = Array.from(document.querySelectorAll('a, button'))
+                        .filter(el => el.offsetParent !== null && (el.innerText || '').trim() === '1');
+                    if (allOnes.length > 0) {
+                        const target = allOnes[allOnes.length - 1];
+                        target.scrollIntoView({ block: 'center' });
+                        target.click();
+                        return 'fallback-1';
                     }
                     return '';
                 }"""
             )
+            print(f"Event {event_id}: pagination click result = {clicked!r}")
             if clicked:
                 try:
                     page.wait_for_function(
