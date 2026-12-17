@@ -429,7 +429,7 @@ def find_driver_rows(payload: Any) -> list[dict[str, Any]]:
 
 
 def extract_top3_from_event_standings(page, event_id: str) -> list[dict[str, Any]]:
-    """Open /events/<event_id>/standings#/, force Page 1 if WSS auto-jumps, and extract Top 3 driver standings."""
+    """Open /events/<event_id>/standings#/, force Page 1, and extract Top 3 driver standings."""
     standings_url = f"https://paddock.worldsimseries.com/events/{event_id}/standings#/"
     captured_json: list[Any] = []
 
@@ -447,7 +447,7 @@ def extract_top3_from_event_standings(page, event_id: str) -> list[dict[str, Any
         page.goto(standings_url, wait_until="networkidle", timeout=35000)
         page.wait_for_timeout(2500)
 
-        # Force Page 1 if WSS auto-jumped to the logged-in user's page (e.g. page 2 / P31+)
+        # Force Page 1 if WSS auto-jumped to the logged-in user's page (e.g. P31+)
         first_pos = page.evaluate(
             """() => {
                 const row = document.querySelector('table tbody tr, [class*="standing"] [class*="row"], [class*="table"] [class*="row"]');
@@ -458,27 +458,31 @@ def extract_top3_from_event_standings(page, event_id: str) -> list[dict[str, Any
         )
 
         if first_pos and first_pos != "1":
-            print(f"Event {event_id}: landed on pos {first_pos}, switching back to Page 1...")
-            captured_json.clear()  # discard page-2 JSON before clicking page 1
+            print(f"Event {event_id}: landed on pos {first_pos}, switching to Page 1...")
+            captured_json.clear()
             clicked = page.evaluate(
                 """() => {
-                    const clickables = Array.from(document.querySelectorAll('a, button, li'));
-                    // Prefer explicit "1" pagination button
+                    const clickables = Array.from(document.querySelectorAll('a, button, li, span[role="button"]'));
+                    // 1. Exact "1" button near pagination or at the bottom/top of the table
                     for (const el of clickables) {
                         if (el.offsetParent === null) continue;
                         const txt = (el.innerText || '').trim();
-                        if (txt === '1' && el.closest('[class*="pag"], nav, ul')) {
-                            el.scrollIntoView({ block: 'center' });
-                            el.click();
-                            return '1';
+                        if (txt === '1') {
+                            const parentCls = ((el.parentElement && el.parentElement.className) || '').toLowerCase();
+                            const elCls = (el.className || '').toLowerCase();
+                            if (el.closest('[class*="pag"], nav, ul, [class*="page"]') || parentCls.includes('pag') || elCls.includes('pag')) {
+                                el.scrollIntoView({ block: 'center' });
+                                el.click();
+                                return '1';
+                            }
                         }
                     }
-                    // Fallback: First / « / << button
+                    // 2. Fallback: First / « / << / previous-arrow buttons
                     for (const el of clickables) {
                         if (el.offsetParent === null) continue;
                         const txt = (el.innerText || '').trim().toLowerCase();
                         const aria = (el.getAttribute('aria-label') || '').toLowerCase();
-                        if (txt === '«' || txt === '<<' || txt === 'first' || aria.includes('first')) {
+                        if (txt === '«' || txt === '<<' || txt === 'first' || aria.includes('first') || txt === '‹' || txt === '<') {
                             el.scrollIntoView({ block: 'center' });
                             el.click();
                             return txt || aria;
@@ -506,18 +510,32 @@ def extract_top3_from_event_standings(page, event_id: str) -> list[dict[str, Any
     finally:
         page.remove_listener("response", on_response)
 
-    # 1. Try captured JSON, only accepting lists that actually start at P1 (or sorting by position/points)
+    def get_pos(row: dict[str, Any]) -> float | None:
+        for k in ("position", "pos", "rank", "place"):
+            v = row.get(k)
+            if isinstance(v, (int, float)):
+                return float(v)
+            if isinstance(v, str) and v.strip().isdigit():
+                return float(v.strip())
+        return None
+
+    # 1. Try captured JSON, ONLY if it actually starts at position 1
     for blob in captured_json:
         rows = find_driver_rows(blob)
         if not rows:
             continue
 
-        if all(isinstance(r.get("position"), (int, float)) for r in rows[:3]):
-            rows = sorted(rows, key=lambda r: r.get("position", 9999))
-            if rows[0].get("position") not in (1, 1.0):
+        positions = [get_pos(r) for r in rows]
+        if any(p is not None for p in positions):
+            rows_with_pos = [(get_pos(r) or 99999.0, r) for r in rows]
+            rows_with_pos.sort(key=lambda x: x[0])
+            if rows_with_pos[0][0] != 1.0:
                 continue
-        elif all(isinstance(r.get("points"), (int, float)) for r in rows[:3]):
-            rows = sorted(rows, key=lambda r: r.get("points", -1), reverse=True)
+            rows = [r for _, r in rows_with_pos]
+        else:
+            pts_list = [r.get("points") if r.get("points") is not None else r.get("score") for r in rows[:3]]
+            if all(p in (0, 0.0, "0", None) for p in pts_list):
+                continue
 
         top3 = []
         for idx, r in enumerate(rows[:3], start=1):
@@ -549,7 +567,7 @@ def extract_top3_from_event_standings(page, event_id: str) -> list[dict[str, Any
         if top3:
             return top3
 
-    # 2. DOM fallback (now guaranteed to be Page 1)
+    # 2. DOM fallback (guaranteed to be Page 1 if click succeeded)
     dom_rows = page.evaluate(
         """() => {
             const out = [];
