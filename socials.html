@@ -28,19 +28,88 @@
   </header>
 
   <main id="main">
-    <section id="youtube" class="block">
-      <h2>YOUTUBE</h2>
-      <p class="muted">Latest broadcasts, highlights, and race uploads from AMK Racing Organisation.</p>
-      <div id="ytGrid" class="yt-grid">Loading videos…</div>
-      <div class="cta">
-        <a id="ytSubBtn" class="btn primary" href="https://www.youtube.com/@AMKRacingOrganisation?sub_confirmation=1" target="_blank" rel="noopener">SUBSCRIBE ON YOUTUBE →</a>
+    <section class="block">
+      <h2>BROADCAST HUB</h2>
+      <p class="muted">Live race coverage, replays, and official streams from AMK Racing Organization.</p>
+
+      <div class="hub-top-grid">
+        <!-- YouTube: No custom image -->
+        <article class="hub-card hub-yt">
+          <span class="st-series">YOUTUBE</span>
+          <h3>@AMKRacingOrganisation</h3>
+          <div class="hub-embed-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/videoseries?list=UU_REPLACE_WITH_CHANNEL_ID"
+              title="AMKRO YouTube"
+              frameborder="0"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="muted">Watch live race broadcasts, championship highlights, and onboard replays.</p>
+          <div class="cta card-cta">
+            <a class="btn card-btn" href="https://www.youtube.com/@AMKRacingOrganisation?sub_confirmation=1" target="_blank" rel="noopener">SUBSCRIBE ON YOUTUBE →</a>
+          </div>
+        </article>
+
+        <!-- Twitch: Square logo -->
+        <article class="hub-card hub-twitch">
+          <span class="st-series">TWITCH</span>
+          <h3>Race Stream &amp; Commentary</h3>
+          <div class="hub-logo-box">
+            <img src="assets/twitch-logo.png" alt="AMKRO Twitch Broadcast" loading="lazy">
+          </div>
+          <p class="muted">Live race coverage, commentary, and paddock analysis from our broadcast team.</p>
+          <div class="cta card-cta">
+            <a class="btn card-btn" href="https://www.twitch.tv/YOUR_TWITCH_NAME" target="_blank" rel="noopener">WATCH LIVE →</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="instagram" class="block alt">
-      <h2>INSTAGRAM</h2>
-      <p class="muted">Follow @amkracingorganization and @teamamkro for race updates and liveries.</p>
-      <div id="igGrid" class="ig-grid">Loading Instagram feeds…</div>
+    <section class="block alt">
+      <h2>COMMUNITY &amp; PADDOCK</h2>
+      <p class="muted">Follow @amkracingorganization and @teamamkro, or join our upcoming events on World Sim Series.</p>
+
+      <div class="hub-bottom-grid">
+        <!-- Instagram: League -->
+        <article class="hub-card">
+          <div class="hub-logo-box">
+            <img src="assets/ig-amkro.png" alt="AMK Racing Organization Instagram" loading="lazy">
+          </div>
+          <span class="st-series">INSTAGRAM</span>
+          <h3>@amkracingorganization</h3>
+          <p class="muted">Official league updates, race calendars, standings, and stewarding announcements.</p>
+          <div class="cta card-cta">
+            <a class="btn card-btn" href="https://www.instagram.com/amkracingorganization/" target="_blank" rel="noopener">FOLLOW →</a>
+          </div>
+        </article>
+
+        <!-- Instagram: Team -->
+        <article class="hub-card">
+          <div class="hub-logo-box">
+            <img src="assets/ig-teamamkro.png" alt="Team AMKRO Instagram" loading="lazy">
+          </div>
+          <span class="st-series">INSTAGRAM</span>
+          <h3>@teamamkro</h3>
+          <p class="muted">Team liveries, endurance driver lineups, onboard clips, and behind-the-scenes.</p>
+          <div class="cta card-cta">
+            <a class="btn card-btn" href="https://www.instagram.com/teamamkro/" target="_blank" rel="noopener">FOLLOW →</a>
+          </div>
+        </article>
+
+        <!-- WSS Organizer -->
+        <article class="hub-card">
+          <div class="hub-logo-box hub-logo-black">
+            <img src="assets/wss-logo.png" alt="World Sim Series AMKRO" loading="lazy">
+          </div>
+          <span class="st-series">WORLD SIM SERIES</span>
+          <h3>AMKRO Organizer Hub</h3>
+          <p class="muted">Official paddock, series registration, entry lists, and live timing.</p>
+          <div class="cta card-cta">
+            <a class="btn card-btn" href="https://paddock.worldsimseries.com/YOUR_ORGANIZER_LINK" target="_blank" rel="noopener">ENTER PADDOCK →</a>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
