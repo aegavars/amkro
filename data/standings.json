@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T20:38:24.059297+00:00",
+  "updated": "2026-12-17T03:52:55.146404+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -164,36 +164,6 @@
           "countryCode": "GB",
           "flag": "🇬🇧",
           "points": "68"
-        }
-      ]
-    },
-    {
-      "id": "306850",
-      "seriesId": "2764",
-      "name": "MINI CUP UK",
-      "series": "MINI CUP UK",
-      "status": "finished",
-      "progress": "Finished (3/8)",
-      "date": "23rd Jan 18:46",
-      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611201441296b005c19d46f4.jpeg",
-      "url": "https://paddock.worldsimseries.com/events/306850#/",
-      "standingsUrl": "https://paddock.worldsimseries.com/events/306850/standings#/",
-      "top3": [
-        {
-          "position": 1,
-          "name": "S. Berua",
-          "fullName": "S. Berua",
-          "countryCode": "GE",
-          "flag": "🇬🇪",
-          "points": "0"
-        },
-        {
-          "position": 2,
-          "name": "J. A. Sanchez",
-          "fullName": "J. A. Sanchez",
-          "countryCode": "ES",
-          "flag": "🇪🇸",
-          "points": "0"
         }
       ]
     },
