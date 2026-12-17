@@ -429,7 +429,7 @@ def find_driver_rows(payload: Any) -> list[dict[str, Any]]:
 
 
 def extract_top3_from_event_standings(page, event_id: str) -> list[dict[str, Any]]:
-    """Open /events/<event_id>/standings#/ and extract Top 3 driver standings (Pos, Flag, Name, Points)."""
+    """Open /events/<event_id>/standings#/, force Page 1 if WSS auto-jumps, and extract Top 3 driver standings."""
     standings_url = f"https://paddock.worldsimseries.com/events/{event_id}/standings#/"
     captured_json: list[Any] = []
 
@@ -446,44 +446,110 @@ def extract_top3_from_event_standings(page, event_id: str) -> list[dict[str, Any
     try:
         page.goto(standings_url, wait_until="networkidle", timeout=35000)
         page.wait_for_timeout(2500)
+
+        # Force Page 1 if WSS auto-jumped to the logged-in user's page (e.g. page 2 / P31+)
+        first_pos = page.evaluate(
+            """() => {
+                const row = document.querySelector('table tbody tr, [class*="standing"] [class*="row"], [class*="table"] [class*="row"]');
+                if (!row) return '';
+                const firstCell = row.querySelector('td, [class*="cell"], [class*="col"]');
+                return firstCell ? (firstCell.innerText || '').trim() : '';
+            }"""
+        )
+
+        if first_pos and first_pos != "1":
+            print(f"Event {event_id}: landed on pos {first_pos}, switching back to Page 1...")
+            captured_json.clear()  # discard page-2 JSON before clicking page 1
+            clicked = page.evaluate(
+                """() => {
+                    const clickables = Array.from(document.querySelectorAll('a, button, li'));
+                    // Prefer explicit "1" pagination button
+                    for (const el of clickables) {
+                        if (el.offsetParent === null) continue;
+                        const txt = (el.innerText || '').trim();
+                        if (txt === '1' && el.closest('[class*="pag"], nav, ul')) {
+                            el.scrollIntoView({ block: 'center' });
+                            el.click();
+                            return '1';
+                        }
+                    }
+                    // Fallback: First / « / << button
+                    for (const el of clickables) {
+                        if (el.offsetParent === null) continue;
+                        const txt = (el.innerText || '').trim().toLowerCase();
+                        const aria = (el.getAttribute('aria-label') || '').toLowerCase();
+                        if (txt === '«' || txt === '<<' || txt === 'first' || aria.includes('first')) {
+                            el.scrollIntoView({ block: 'center' });
+                            el.click();
+                            return txt || aria;
+                        }
+                    }
+                    return '';
+                }"""
+            )
+            if clicked:
+                try:
+                    page.wait_for_function(
+                        """() => {
+                            const row = document.querySelector('table tbody tr, [class*="standing"] [class*="row"], [class*="table"] [class*="row"]');
+                            if (!row) return false;
+                            const firstCell = row.querySelector('td, [class*="cell"], [class*="col"]');
+                            return firstCell && (firstCell.innerText || '').trim() === '1';
+                        }""",
+                        timeout=8000,
+                    )
+                except Exception:
+                    page.wait_for_timeout(2000)
+                page.wait_for_timeout(800)
     except Exception:
         pass
     finally:
         page.remove_listener("response", on_response)
 
+    # 1. Try captured JSON, only accepting lists that actually start at P1 (or sorting by position/points)
     for blob in captured_json:
         rows = find_driver_rows(blob)
-        if rows:
-            top3 = []
-            for idx, r in enumerate(rows[:3], start=1):
-                driver = r.get("driver") if isinstance(r.get("driver"), dict) else {}
-                user = r.get("user") if isinstance(r.get("user"), dict) else {}
-                raw_name = (
-                    r.get("driverName") or r.get("fullName") or r.get("name")
-                    or driver.get("fullName") or driver.get("name")
-                    or f"{driver.get('firstName', '')} {driver.get('lastName', '')}".strip()
-                    or f"{user.get('firstName', '')} {user.get('lastName', '')}".strip()
-                    or user.get("name") or ""
-                )
-                raw_cc = (
-                    r.get("countryCode") or r.get("country") or r.get("nationality")
-                    or driver.get("countryCode") or driver.get("country") or driver.get("nationality")
-                    or user.get("countryCode") or user.get("country") or user.get("nationality") or ""
-                )
-                cc = normalize_country_code(raw_cc)
-                pts = r.get("points") if r.get("points") is not None else r.get("score")
-                if raw_name:
-                    top3.append({
-                        "position": idx,
-                        "name": format_short_name(raw_name),
-                        "fullName": raw_name.strip(),
-                        "countryCode": cc,
-                        "flag": country_to_flag(cc),
-                        "points": pts,
-                    })
-            if top3:
-                return top3
+        if not rows:
+            continue
 
+        if all(isinstance(r.get("position"), (int, float)) for r in rows[:3]):
+            rows = sorted(rows, key=lambda r: r.get("position", 9999))
+            if rows[0].get("position") not in (1, 1.0):
+                continue
+        elif all(isinstance(r.get("points"), (int, float)) for r in rows[:3]):
+            rows = sorted(rows, key=lambda r: r.get("points", -1), reverse=True)
+
+        top3 = []
+        for idx, r in enumerate(rows[:3], start=1):
+            driver = r.get("driver") if isinstance(r.get("driver"), dict) else {}
+            user = r.get("user") if isinstance(r.get("user"), dict) else {}
+            raw_name = (
+                r.get("driverName") or r.get("fullName") or r.get("name")
+                or driver.get("fullName") or driver.get("name")
+                or f"{driver.get('firstName', '')} {driver.get('lastName', '')}".strip()
+                or f"{user.get('firstName', '')} {user.get('lastName', '')}".strip()
+                or user.get("name") or ""
+            )
+            raw_cc = (
+                r.get("countryCode") or r.get("country") or r.get("nationality")
+                or driver.get("countryCode") or driver.get("country") or driver.get("nationality")
+                or user.get("countryCode") or user.get("country") or user.get("nationality") or ""
+            )
+            cc = normalize_country_code(raw_cc)
+            pts = r.get("points") if r.get("points") is not None else r.get("score")
+            if raw_name:
+                top3.append({
+                    "position": idx,
+                    "name": format_short_name(raw_name),
+                    "fullName": raw_name.strip(),
+                    "countryCode": cc,
+                    "flag": country_to_flag(cc),
+                    "points": pts,
+                })
+        if top3:
+            return top3
+
+    # 2. DOM fallback (now guaranteed to be Page 1)
     dom_rows = page.evaluate(
         """() => {
             const out = [];
