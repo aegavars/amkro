@@ -646,6 +646,7 @@ input[type="search"]:focus {
   display: block;
 }
 
+/* Full-bleed square logo boxes with zero gap */
 .hub-logo-box {
   width: 150px;
   height: 150px;
@@ -653,7 +654,7 @@ input[type="search"]:focus {
   background: #000000;
   border: 1px solid #FFFFFF;
   margin: 8px 0 18px;
-  padding: 12px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -661,15 +662,100 @@ input[type="search"]:focus {
   flex-shrink: 0;
 }
 
-.hub-logo-black {
-  background: #000000;
-}
-
 .hub-logo-box img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
+}
+
+/* Keep wide WSS logo centered on black without cropping */
+.hub-logo-contain {
+  padding: 12px;
+}
+
+.hub-logo-contain img {
+  object-fit: contain;
+}
+
+/* ====== Discord Bar ====== */
+.discord-bar {
+  margin-top: 28px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, rgba(88, 101, 242, 0.16) 0%, var(--surface) 60%);
+  border: 1px solid rgba(88, 101, 242, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.35s var(--ease-fluid), transform 0.35s var(--ease-fluid);
+}
+
+.discord-bar:hover {
+  border-color: #5865F2;
+  transform: translateY(-3px);
+}
+
+.discord-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.discord-icon {
+  width: 58px;
+  height: 58px;
+  background: #5865F2;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.discord-bar h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.discord-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot-online,
+.dot-total {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+}
+
+.dot-online { background: #3BA55C; }
+.dot-total { background: rgba(255, 255, 255, 0.45); }
+
+.discord-btn {
+  background: #5865F2;
+  border-color: #FFFFFF;
+  white-space: nowrap;
+  padding: 14px 26px;
+}
+
+.discord-btn:hover {
+  background: #FFFFFF;
+  color: #000000;
 }
 
 /* ====== Legacy Socials & About ====== */
@@ -736,4 +822,14 @@ input[type="search"]:focus {
   .nav-dash { display: none; }
   main { padding: 28px 20px 56px; }
   .blog-modal-inner { width: 95vw; padding: 20px; }
+}
+
+@media (max-width: 720px) {
+  .discord-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .discord-btn {
+    width: 100%;
+  }
 }
