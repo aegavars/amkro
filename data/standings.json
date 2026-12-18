@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T17:08:02.932219+00:00",
+  "updated": "2026-12-18T21:31:27.193502+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -97,7 +97,7 @@
       "name": "ALFA ROMEO CUP",
       "series": "ALFA ROMEO CUP",
       "status": "ongoing",
-      "progress": "In progress (6/8)",
+      "progress": "In progress (7/8)",
       "date": "1st Jan 21:39",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611032024336aea43018815e.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305054#/",
@@ -827,27 +827,27 @@
       "top3": [
         {
           "position": 1,
-          "name": "Z. Fuzvolgyi",
-          "fullName": "Z. Fuzvolgyi",
-          "countryCode": "HU",
-          "flag": "🇭🇺",
-          "points": "56"
+          "name": "M. Ruginis",
+          "fullName": "M. Ruginis",
+          "countryCode": "LT",
+          "flag": "🇱🇹",
+          "points": "14"
         },
         {
           "position": 2,
-          "name": "M. Janak",
-          "fullName": "M. Janak",
-          "countryCode": "CZ",
-          "flag": "🇨🇿",
-          "points": "44"
+          "name": "D. Ivannikov",
+          "fullName": "D. Ivannikov",
+          "countryCode": "UA",
+          "flag": "🇺🇦",
+          "points": "12"
         },
         {
           "position": 3,
-          "name": "M. Ruzzante",
-          "fullName": "M. Ruzzante",
-          "countryCode": "AR",
-          "flag": "🇦🇷",
-          "points": "30"
+          "name": "M. Mativeri",
+          "fullName": "M. Mativeri",
+          "countryCode": "GB",
+          "flag": "🇬🇧",
+          "points": "10"
         }
       ]
     },
@@ -886,44 +886,6 @@
           "countryCode": "ES",
           "flag": "🇪🇸",
           "points": "23"
-        }
-      ]
-    },
-    {
-      "id": "282827",
-      "seriesId": "2535",
-      "name": "LLL RADICAL CUP",
-      "series": "LLL RADICAL CUP",
-      "status": "finished",
-      "progress": "Finished (4/4)",
-      "date": "9th May 18:47",
-      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/2026041117434069da884ca5dac.jpeg",
-      "url": "https://paddock.worldsimseries.com/events/282827#/",
-      "standingsUrl": "https://paddock.worldsimseries.com/events/282827/standings#/",
-      "top3": [
-        {
-          "position": 1,
-          "name": "N. Edwards",
-          "fullName": "N. Edwards",
-          "countryCode": "CA",
-          "flag": "🇨🇦",
-          "points": "59"
-        },
-        {
-          "position": 2,
-          "name": "M. Antu",
-          "fullName": "M. Antu",
-          "countryCode": "DE",
-          "flag": "🇩🇪",
-          "points": "49"
-        },
-        {
-          "position": 3,
-          "name": "A. E. Gavars",
-          "fullName": "A. E. Gavars",
-          "countryCode": "LV",
-          "flag": "🇱🇻",
-          "points": "40"
         }
       ]
     },
