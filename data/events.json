@@ -1,14 +1,6 @@
 {
   "events": [
     {
-      "name": "WEC EXPERIENCE 1H MULTICLASS - IMOLA (8/8)",
-      "start": "2026-12-19T20:00:00+01:00",
-      "durationHours": 2,
-      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202610151807146ad116523441c.jpeg",
-      "url": "https://paddock.worldsimseries.com/events/303339",
-      "description": ""
-    },
-    {
       "name": "AMKRO FORMULA 3 - INTERLAGOS (2/15)",
       "start": "2026-12-20T19:00:00+01:00",
       "durationHours": 2,
