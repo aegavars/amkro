@@ -1174,3 +1174,30 @@ window.addEventListener('pointermove', e => {
   document.documentElement.style.setProperty('--mouse-x', `${x}%`);
   document.documentElement.style.setProperty('--mouse-y', `${y}%`);
 }, { passive: true });
+
+
+/* ====== Decorative pointer depth (visual only) ====== */
+(() => {
+  const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || reduceMotion) return;
+
+  const selectors = '.card, .st-card, .blog-card, .yt-card, .ig-card, .hub-card';
+  document.addEventListener('pointermove', event => {
+    const card = event.target.closest && event.target.closest(selectors);
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - .5;
+    const ny = (event.clientY - rect.top) / rect.height - .5;
+    card.style.setProperty('--tilt-x', `${(nx * 2.2).toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${(-ny * 2.2).toFixed(2)}deg`);
+  }, { passive: true });
+
+  document.addEventListener('pointerout', event => {
+    const card = event.target.closest && event.target.closest(selectors);
+    if (card && (!event.relatedTarget || !card.contains(event.relatedTarget))) {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    }
+  }, { passive: true });
+})();
