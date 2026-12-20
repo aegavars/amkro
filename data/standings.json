@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T16:35:31.660089+00:00",
+  "updated": "2026-12-20T20:59:05.615315+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -21,7 +21,7 @@
       "name": "AMKRO FORMULA 3",
       "series": "AMKRO FORMULA 3",
       "status": "ongoing",
-      "progress": "In progress (2/15)",
+      "progress": "In progress (3/15)",
       "date": "21st Mar 18:53",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611280014156b0a1cd7afd96.jpeg",
       "url": "https://paddock.worldsimseries.com/events/307352#/",
@@ -33,23 +33,23 @@
           "fullName": "T. Rosery",
           "countryCode": "GB",
           "flag": "🇬🇧",
-          "points": "25"
+          "points": "50"
         },
         {
           "position": 2,
-          "name": "P. Krémer",
-          "fullName": "P. Krémer",
-          "countryCode": "HU",
-          "flag": "🇭🇺",
-          "points": "20"
+          "name": "I. Budzowski",
+          "fullName": "I. Budzowski",
+          "countryCode": "PL",
+          "flag": "🇵🇱",
+          "points": "33"
         },
         {
           "position": 3,
-          "name": "M. Winter",
-          "fullName": "M. Winter",
+          "name": "Z. A. Olaleke",
+          "fullName": "Z. A. Olaleke",
           "countryCode": "GB",
           "flag": "🇬🇧",
-          "points": "18"
+          "points": "21"
         }
       ]
     },
@@ -59,7 +59,7 @@
       "name": "AMKRO 2002 DTM",
       "series": "AMKRO 2002 DTM",
       "status": "ongoing",
-      "progress": "In progress (3/9)",
+      "progress": "In progress (4/9)",
       "date": "14th Feb 20:13",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611111401556af475537dab5.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305753#/",
@@ -67,6 +67,14 @@
       "top3": [
         {
           "position": 1,
+          "name": "M. Antu",
+          "fullName": "M. Antu",
+          "countryCode": "DE",
+          "flag": "🇩🇪",
+          "points": "58"
+        },
+        {
+          "position": 2,
           "name": "J. Cross",
           "fullName": "J. Cross",
           "countryCode": "CY",
@@ -74,20 +82,12 @@
           "points": "50"
         },
         {
-          "position": 2,
-          "name": "M. Antu",
-          "fullName": "M. Antu",
-          "countryCode": "DE",
-          "flag": "🇩🇪",
-          "points": "33"
-        },
-        {
           "position": 3,
-          "name": "Z. A. Olaleke",
-          "fullName": "Z. A. Olaleke",
-          "countryCode": "GB",
-          "flag": "🇬🇧",
-          "points": "20"
+          "name": "R. Rizzo",
+          "fullName": "R. Rizzo",
+          "countryCode": "BR",
+          "flag": "🇧🇷",
+          "points": "26"
         }
       ]
     },
