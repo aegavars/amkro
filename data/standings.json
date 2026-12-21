@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T20:59:05.615315+00:00",
+  "updated": "2026-12-21T03:03:10.073400+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -13,7 +13,32 @@
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122250106b1dcfa298bf6.jpeg",
       "url": "https://paddock.worldsimseries.com/events/308681#/",
       "standingsUrl": "https://paddock.worldsimseries.com/events/308681/standings#/",
-      "top3": []
+      "top3": [
+        {
+          "position": 1,
+          "name": "R. Antonov",
+          "fullName": "R. Antonov",
+          "countryCode": "PL",
+          "flag": "🇵🇱",
+          "points": "0"
+        },
+        {
+          "position": 2,
+          "name": "J. A. Sanchez",
+          "fullName": "J. A. Sanchez",
+          "countryCode": "ES",
+          "flag": "🇪🇸",
+          "points": "0"
+        },
+        {
+          "position": 3,
+          "name": "S. Bush-karah",
+          "fullName": "S. Bush-karah",
+          "countryCode": "DZ",
+          "flag": "🇩🇿",
+          "points": "0"
+        }
+      ]
     },
     {
       "id": "307352",
