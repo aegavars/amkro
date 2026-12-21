@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T03:03:10.073400+00:00",
+  "updated": "2026-12-21T13:50:41.817164+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -13,32 +13,7 @@
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122250106b1dcfa298bf6.jpeg",
       "url": "https://paddock.worldsimseries.com/events/308681#/",
       "standingsUrl": "https://paddock.worldsimseries.com/events/308681/standings#/",
-      "top3": [
-        {
-          "position": 1,
-          "name": "R. Antonov",
-          "fullName": "R. Antonov",
-          "countryCode": "PL",
-          "flag": "🇵🇱",
-          "points": "0"
-        },
-        {
-          "position": 2,
-          "name": "J. A. Sanchez",
-          "fullName": "J. A. Sanchez",
-          "countryCode": "ES",
-          "flag": "🇪🇸",
-          "points": "0"
-        },
-        {
-          "position": 3,
-          "name": "S. Bush-karah",
-          "fullName": "S. Bush-karah",
-          "countryCode": "DZ",
-          "flag": "🇩🇿",
-          "points": "0"
-        }
-      ]
+      "top3": []
     },
     {
       "id": "307352",
@@ -852,27 +827,27 @@
       "top3": [
         {
           "position": 1,
-          "name": "M. Ruginis",
-          "fullName": "M. Ruginis",
-          "countryCode": "LT",
-          "flag": "🇱🇹",
-          "points": "14"
+          "name": "Z. Fuzvolgyi",
+          "fullName": "Z. Fuzvolgyi",
+          "countryCode": "HU",
+          "flag": "🇭🇺",
+          "points": "56"
         },
         {
           "position": 2,
-          "name": "D. Ivannikov",
-          "fullName": "D. Ivannikov",
-          "countryCode": "UA",
-          "flag": "🇺🇦",
-          "points": "12"
+          "name": "M. Janak",
+          "fullName": "M. Janak",
+          "countryCode": "CZ",
+          "flag": "🇨🇿",
+          "points": "44"
         },
         {
           "position": 3,
-          "name": "M. Mativeri",
-          "fullName": "M. Mativeri",
-          "countryCode": "GB",
-          "flag": "🇬🇧",
-          "points": "10"
+          "name": "M. Ruzzante",
+          "fullName": "M. Ruzzante",
+          "countryCode": "AR",
+          "flag": "🇦🇷",
+          "points": "30"
         }
       ]
     },
