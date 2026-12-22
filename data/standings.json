@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T04:48:21.999992+00:00",
+  "updated": "2026-12-22T13:13:17.723617+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -13,6 +13,19 @@
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122250106b1dcfa298bf6.jpeg",
       "url": "https://paddock.worldsimseries.com/events/308681#/",
       "standingsUrl": "https://paddock.worldsimseries.com/events/308681/standings#/",
+      "top3": []
+    },
+    {
+      "id": "308672",
+      "seriesId": "2794",
+      "name": "WEC EXPERIENCE 1H MULTICLASS - SEASON 2",
+      "series": "WEC EXPERIENCE 1H MULTICLASS - SEASON 2",
+      "status": "ongoing",
+      "progress": "In progress (1/8)",
+      "date": "6th Mar 20:34",
+      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122054186b1db47a92dea.jpeg",
+      "url": "https://paddock.worldsimseries.com/events/308672#/",
+      "standingsUrl": "https://paddock.worldsimseries.com/events/308672/standings#/",
       "top3": []
     },
     {
@@ -134,8 +147,8 @@
       "seriesId": "2731",
       "name": "WEC EXPERIENCE 1H MULTICLASS",
       "series": "WEC EXPERIENCE 1H MULTICLASS",
-      "status": "ongoing",
-      "progress": "In progress (8/8)",
+      "status": "finished",
+      "progress": "Finished (8/8)",
       "date": "19th Dec 20:33",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202610151807146ad116523441c.jpeg",
       "url": "https://paddock.worldsimseries.com/events/303339#/",
@@ -147,7 +160,7 @@
           "fullName": "I. Budzowski",
           "countryCode": "PL",
           "flag": "🇵🇱",
-          "points": "133"
+          "points": "151"
         },
         {
           "position": 2,
@@ -159,11 +172,11 @@
         },
         {
           "position": 3,
-          "name": "L. O'brien",
-          "fullName": "L. O'brien",
-          "countryCode": "GB",
-          "flag": "🇬🇧",
-          "points": "68"
+          "name": "M. Vido",
+          "fullName": "M. Vido",
+          "countryCode": "SK",
+          "flag": "🇸🇰",
+          "points": "80"
         }
       ]
     },
