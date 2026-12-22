@@ -1,11 +1,27 @@
 {
   "events": [
     {
+      "name": "WEC EXPERIENCE 1H MULTICLASS SEASON 2 - PROLOGUE",
+      "start": "2026-01-02T20:00:00+01:00",
+      "durationHours": 2,
+      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122108186b1db7c225f16.jpeg",
+      "url": "https://paddock.worldsimseries.com/events/308665",
+      "description": ""
+    },
+    {
       "name": "2002 DTM - NORISRING (4/9)",
       "start": "2026-01-10T20:00:00+01:00",
       "durationHours": 2,
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611111401556af475537dab5.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305748",
+      "description": ""
+    },
+    {
+      "name": "WEC EXPERIENCE 1H MULTICLASS SEASON 2 - BARCELONA (1/8)",
+      "start": "2026-01-16T20:00:00+01:00",
+      "durationHours": 2,
+      "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122054186b1db47a92dea.jpeg",
+      "url": "https://paddock.worldsimseries.com/events/308662",
       "description": ""
     },
     {
