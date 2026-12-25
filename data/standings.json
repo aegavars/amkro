@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:53:42.900384+00:00",
+  "updated": "2026-12-25T22:24:03.660842+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -110,7 +110,7 @@
       "name": "ALFA ROMEO CUP",
       "series": "ALFA ROMEO CUP",
       "status": "ongoing",
-      "progress": "In progress (7/8)",
+      "progress": "In progress (8/8)",
       "date": "1st Jan 21:39",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611032024336aea43018815e.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305054#/",
@@ -130,7 +130,7 @@
           "fullName": "J. Costa",
           "countryCode": "ES",
           "flag": "🇪🇸",
-          "points": "45"
+          "points": "63"
         },
         {
           "position": 3,
