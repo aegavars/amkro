@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T12:09:36.746441+00:00",
+  "updated": "2026-12-26T21:18:13.559125+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -8,7 +8,7 @@
       "name": "AMKRO WINTER SHOWDOWN",
       "series": "AMKRO WINTER SHOWDOWN",
       "status": "ongoing",
-      "progress": "In progress (2/3)",
+      "progress": "In progress (3/3)",
       "date": "2nd Jan 19:05",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122250106b1dcfa298bf6.jpeg",
       "url": "https://paddock.worldsimseries.com/events/308681#/",
@@ -16,27 +16,27 @@
       "top3": [
         {
           "position": 1,
-          "name": "R. Antonov",
-          "fullName": "R. Antonov",
-          "countryCode": "PL",
-          "flag": "🇵🇱",
-          "points": "0"
+          "name": "M. Janak",
+          "fullName": "M. Janak",
+          "countryCode": "CZ",
+          "flag": "🇨🇿",
+          "points": "12"
         },
         {
           "position": 2,
-          "name": "J. A. Sanchez",
-          "fullName": "J. A. Sanchez",
-          "countryCode": "ES",
-          "flag": "🇪🇸",
-          "points": "0"
+          "name": "J. Hradek",
+          "fullName": "J. Hradek",
+          "countryCode": "CZ",
+          "flag": "🇨🇿",
+          "points": "10"
         },
         {
           "position": 3,
-          "name": "S. Bush-karah",
-          "fullName": "S. Bush-karah",
-          "countryCode": "DZ",
-          "flag": "🇩🇿",
-          "points": "0"
+          "name": "P. Pataki",
+          "fullName": "P. Pataki",
+          "countryCode": "HU",
+          "flag": "🇭🇺",
+          "points": "8"
         }
       ]
     },
