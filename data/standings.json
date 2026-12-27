@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T21:18:13.559125+00:00",
+  "updated": "2026-12-27T03:18:44.220561+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -13,32 +13,7 @@
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122250106b1dcfa298bf6.jpeg",
       "url": "https://paddock.worldsimseries.com/events/308681#/",
       "standingsUrl": "https://paddock.worldsimseries.com/events/308681/standings#/",
-      "top3": [
-        {
-          "position": 1,
-          "name": "M. Janak",
-          "fullName": "M. Janak",
-          "countryCode": "CZ",
-          "flag": "🇨🇿",
-          "points": "12"
-        },
-        {
-          "position": 2,
-          "name": "J. Hradek",
-          "fullName": "J. Hradek",
-          "countryCode": "CZ",
-          "flag": "🇨🇿",
-          "points": "10"
-        },
-        {
-          "position": 3,
-          "name": "P. Pataki",
-          "fullName": "P. Pataki",
-          "countryCode": "HU",
-          "flag": "🇭🇺",
-          "points": "8"
-        }
-      ]
+      "top3": []
     },
     {
       "id": "308672",
