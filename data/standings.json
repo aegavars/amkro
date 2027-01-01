@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T14:12:07.385622+00:00",
+  "updated": "2027-01-01T23:05:54.906287+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -118,19 +118,19 @@
       "top3": [
         {
           "position": 1,
+          "name": "J. Costa",
+          "fullName": "J. Costa",
+          "countryCode": "ES",
+          "flag": "🇪🇸",
+          "points": "67"
+        },
+        {
+          "position": 2,
           "name": "S. D. Amaro",
           "fullName": "S. D. Amaro",
           "countryCode": "FR",
           "flag": "🇫🇷",
           "points": "66"
-        },
-        {
-          "position": 2,
-          "name": "J. Costa",
-          "fullName": "J. Costa",
-          "countryCode": "ES",
-          "flag": "🇪🇸",
-          "points": "63"
         },
         {
           "position": 3,
