@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T04:02:08.710756+00:00",
+  "updated": "2027-01-02T12:52:16.654813+00:00",
   "organizationUrl": "https://paddock.worldsimseries.com/series-manager#/",
   "events": [
     {
@@ -13,7 +13,32 @@
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202612122250106b1dcfa298bf6.jpeg",
       "url": "https://paddock.worldsimseries.com/events/308681#/",
       "standingsUrl": "https://paddock.worldsimseries.com/events/308681/standings#/",
-      "top3": []
+      "top3": [
+        {
+          "position": 1,
+          "name": "M. Janak",
+          "fullName": "M. Janak",
+          "countryCode": "CZ",
+          "flag": "🇨🇿",
+          "points": "12"
+        },
+        {
+          "position": 2,
+          "name": "J. Hradek",
+          "fullName": "J. Hradek",
+          "countryCode": "CZ",
+          "flag": "🇨🇿",
+          "points": "10"
+        },
+        {
+          "position": 3,
+          "name": "P. Pataki",
+          "fullName": "P. Pataki",
+          "countryCode": "HU",
+          "flag": "🇭🇺",
+          "points": "8"
+        }
+      ]
     },
     {
       "id": "308672",
@@ -109,8 +134,8 @@
       "seriesId": "2747",
       "name": "ALFA ROMEO CUP",
       "series": "ALFA ROMEO CUP",
-      "status": "ongoing",
-      "progress": "In progress (8/8)",
+      "status": "finished",
+      "progress": "Finished (8/8)",
       "date": "1st Jan 21:39",
       "thumbnail": "https://wss-turbo.b-cdn.net/event_list_image/202611032024336aea43018815e.jpeg",
       "url": "https://paddock.worldsimseries.com/events/305054#/",
